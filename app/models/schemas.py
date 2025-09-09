@@ -1,0 +1,42 @@
+from pydantic import BaseModel
+from typing import List, Optional, Dict, Any
+from datetime import datetime
+
+
+class RAGEvaluationRequest(BaseModel):
+    questions: List[str]
+    answers: List[str]
+    contexts: List[List[str]]
+    ground_truths: Optional[List[str]] = None
+
+
+class AgentEvaluationRequest(BaseModel):
+    questions: List[str]
+    answers: List[str]
+    contexts: Optional[List[List[str]]] = None
+    reasoning_steps: Optional[List[List[str]]] = None
+
+
+class JobResponse(BaseModel):
+    job_id: str
+    job_type: str
+    status: str
+    created_at: datetime
+    updated_at: Optional[datetime] = None
+    completed_at: Optional[datetime] = None
+    total_questions: int
+    accuracy_score: Optional[float] = None
+    hallucination_rate: Optional[float] = None
+    average_latency: Optional[float] = None
+    error_message: Optional[str] = None
+
+    class Config:
+        from_attributes = True
+
+
+class EvaluationResponse(BaseModel):
+    job_id: str
+    status: str
+    message: str
+    total_questions: int
+    estimated_completion_time: Optional[str] = None
