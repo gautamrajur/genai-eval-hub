@@ -36,7 +36,7 @@ class Result(Base):
     hallucination_score = Column(Float, nullable=True)
     reasoning_steps_score = Column(Float, nullable=True)
     latency_ms = Column(Float, nullable=True)
-    metadata = Column(JSON, nullable=True)
+    result_metadata = Column(JSON, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
 
