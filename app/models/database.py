@@ -38,3 +38,6 @@ class Result(Base):
     latency_ms = Column(Float, nullable=True)
     metadata = Column(JSON, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+
+

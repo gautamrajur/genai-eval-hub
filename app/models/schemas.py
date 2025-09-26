@@ -40,3 +40,6 @@ class EvaluationResponse(BaseModel):
     message: str
     total_questions: int
     estimated_completion_time: Optional[str] = None
+
+
+
